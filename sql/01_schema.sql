@@ -1,10 +1,10 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE DATABASE IF NOT EXISTS `db_sipeka`
+CREATE DATABASE IF NOT EXISTS `si_peka`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE `db_sipeka`;
+USE `si_peka`;
 
 DROP TABLE IF EXISTS `kas_transaksi`;
 DROP TABLE IF EXISTS `validasi_pembayaran`;
@@ -23,7 +23,8 @@ DROP TABLE IF EXISTS `role`;
 CREATE TABLE `role` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `nama_role` VARCHAR(50) NOT NULL UNIQUE,
-    `akses_kas` TINYINT(1) NOT NULL DEFAULT 0
+    `akses_kas` TINYINT(1) NOT NULL DEFAULT 0,
+    `deskripsi` VARCHAR(255) NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `user` (
@@ -32,6 +33,7 @@ CREATE TABLE `user` (
     `username` VARCHAR(50) NOT NULL UNIQUE,
     `password` VARCHAR(255) NOT NULL,
     `nama` VARCHAR(100) NOT NULL,
+    `email` VARCHAR(120) NULL DEFAULT NULL,
     `active` TINYINT(1) NOT NULL DEFAULT 1,
     INDEX `idx_user_role` (`id_role`),
     CONSTRAINT `fk_user_role` FOREIGN KEY (`id_role`) REFERENCES `role`(`id`) ON UPDATE CASCADE
@@ -141,7 +143,8 @@ CREATE TABLE `klasemen` (
 CREATE TABLE `metode_pembayaran` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `keterangan` VARCHAR(60) NOT NULL,
-    `beban_persen` DECIMAL(5, 2) NOT NULL DEFAULT 0.00
+    `beban_persen` DECIMAL(5, 2) NOT NULL DEFAULT 0.00,
+    `active` TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `kategori_kas` (
