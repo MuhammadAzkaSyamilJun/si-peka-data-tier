@@ -1,23 +1,23 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
-USE `db_sipeka`;
+USE `si_peka`;
 
-INSERT INTO `role` (`id`, `nama_role`, `akses_kas`) VALUES
-  (1, 'admin', 1),
-  (2, 'bendahara', 1),
-  (3, 'operator', 0),
-  (4, 'peserta', 0);
+INSERT INTO `role` (`id`, `nama_role`, `akses_kas`, `deskripsi`) VALUES
+  (1, 'admin', 1, 'Panitia inti, akses penuh'),
+  (2, 'bendahara', 1, 'Validasi pembayaran & buku kas'),
+  (3, 'operator', 0, 'Input jadwal & skor pertandingan'),
+  (4, 'peserta', 0, 'Kapten tim, melihat jadwal & klasemen');
 
 -- Password ter-hash bcrypt (password_hash PHP PASSWORD_BCRYPT)
 -- Kredensial uji (plaintext): nana_admin/admin123, azka_kas/bendahara123, alex_ops/operator123,
 -- kapten_polindra/tim01, kapten_garuda/tim02, kapten_cyber/tim03
-INSERT INTO `user` (`id`, `id_role`, `username`, `password`, `nama`, `active`) VALUES
-  (1, 1, 'nana_admin', '$2y$12$WlRJRIK5SMiaXLOksusQcORBW9bmZpGN4QjtrWOedX.HbbSFbym..', 'Nana Irawan', 1),
-  (2, 2, 'azka_kas', '$2y$12$5pE7RBjgFf9rPgQ3XNX6ducvQ/GGm4Ef30K8ZhmotqIyODFpz57q.', 'Muhammad Azka Syamil J.', 1),
-  (3, 3, 'alex_ops', '$2y$12$TU5AT7AUS3BY2bEtvN41YOzZUPNOHHbU2.7TJN2wgdhSoq9Pq0fnm', 'Alexander Raynanda W.', 1),
-  (4, 4, 'kapten_polindra', '$2y$12$nmBhH2jpvJDobPDPpad30.96gYRABb0DtPqC30B116uuw8eyLO3uG', 'Rizky Pratama', 1),
-  (5, 4, 'kapten_garuda', '$2y$12$rKtR0suIJC62QUaodOgeqO6Qte8AQ4xAYr5vddSrKxZ0D8Sf9PuW.', 'Dimas Saputra', 1),
-  (6, 4, 'kapten_cyber', '$2y$12$wDaC5jTFf1yrWZrK1LtDbOlaN71ArgwQMWwn6tOt.ctr9XL5mXLhC', 'Fajar Nugroho', 1);
+INSERT INTO `user` (`id`, `id_role`, `username`, `password`, `nama`, `email`, `active`) VALUES
+  (1, 1, 'nana_admin', '$2y$12$WlRJRIK5SMiaXLOksusQcORBW9bmZpGN4QjtrWOedX.HbbSFbym..', 'Nana Irawan', 'nana@polindra.ac.id', 1),
+  (2, 2, 'azka_kas', '$2y$12$5pE7RBjgFf9rPgQ3XNX6ducvQ/GGm4Ef30K8ZhmotqIyODFpz57q.', 'Muhammad Azka Syamil J.', 'azka@polindra.ac.id', 1),
+  (3, 3, 'alex_ops', '$2y$12$TU5AT7AUS3BY2bEtvN41YOzZUPNOHHbU2.7TJN2wgdhSoq9Pq0fnm', 'Alexander Raynanda W.', 'alex@polindra.ac.id', 1),
+  (4, 4, 'kapten_polindra', '$2y$12$nmBhH2jpvJDobPDPpad30.96gYRABb0DtPqC30B116uuw8eyLO3uG', 'Rizky Pratama', 'rizky@student.polindra.ac.id', 1),
+  (5, 4, 'kapten_garuda', '$2y$12$rKtR0suIJC62QUaodOgeqO6Qte8AQ4xAYr5vddSrKxZ0D8Sf9PuW.', 'Dimas Saputra', 'dimas@student.polindra.ac.id', 1),
+  (6, 4, 'kapten_cyber', '$2y$12$wDaC5jTFf1yrWZrK1LtDbOlaN71ArgwQMWwn6tOt.ctr9XL5mXLhC', 'Fajar Nugroho', 'fajar@student.polindra.ac.id', 1);
 
 INSERT INTO `cabang_game` (`id`, `nama_game`, `singkatan`, `ukuran_tim_inti`, `biaya_registrasi`, `active`) VALUES
   (1, 'Mobile Legends: Bang Bang', 'MLBB', 5, 150000, 1),
